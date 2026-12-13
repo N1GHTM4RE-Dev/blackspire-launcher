@@ -6,21 +6,21 @@
       "title": "Blackspire Arcane",
       "mc": "1.20.1",
       "forge": "47.4.28",
-      "version": "2026-12-13-1920",
+      "version": "2026-12-13-1927",
       "mods": [
         {
           "id": "blackspire-arcane",
           "name": "BlackSpire Arcane",
           "file": "BlackSpire-Arcane.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1920/BlackSpire-Arcane.jar",
-          "sha1": "e1d222f61e2aeee47e37b99855a27e106e33b8cf",
-          "size": 106334613
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1927/BlackSpire-Arcane.jar",
+          "sha1": "160dc6fac55278865e2aa8f887f65c2b10eca2f6",
+          "size": 106346057
         },
         {
           "id": "blackspire-industrial",
           "name": "Blackspire Industrial Engineering",
           "file": "blackspire-industrial-0.11.1.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1920/blackspire-industrial-0.11.1.jar",
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1927/blackspire-industrial-0.11.1.jar",
           "sha1": "47b4b7b84b069b13182bf3f115b2f47f5b79fb26",
           "size": 773017
         },
@@ -28,7 +28,7 @@
           "id": "blackspire-addons",
           "name": "Blackspire Add-ons",
           "file": "Blackspire-Addons.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1920/Blackspire-Addons.jar",
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1927/Blackspire-Addons.jar",
           "sha1": "612078c0e9698478382fd14390976dd6729a444b",
           "size": 2132862
         },
@@ -36,7 +36,7 @@
           "id": "blackspire-startfenster",
           "name": "Blackspire Startfenster",
           "file": "BlackSpire-Startfenster.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1920/BlackSpire-Startfenster.jar",
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-13-1927/BlackSpire-Startfenster.jar",
           "sha1": "2427e5b69c7aa73cf71e2367c0c94a55a0ded104",
           "size": 2687118
         },
