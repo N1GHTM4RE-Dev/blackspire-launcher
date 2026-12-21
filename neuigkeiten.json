@@ -2,6 +2,12 @@
   "_hinweis": "Neuigkeiten/Changelogs fuer den Blackspire Launcher. Liegt im oeffentlichen Download-Repo (Hauptordner, main) als neuigkeiten.json. Quelle: Blackspire_Launcher/changelog/neuigkeiten.json im Haupt-Repo. Neueste oben. text: '## ' = Ueberschrift, '- ' = Punkt, **fett**. Ablauf: docs/LAUNCHER.md 'Changelog'.",
   "eintraege": [
     {
+      "datum": "2026-12-21T21:30",
+      "bereich": "studios",
+      "titel": "Neue Klasse: Der Drachengeborene",
+      "text": "Eine ganz neue Klasse ist da: der **Drachengeborene**. In euch fließt Drachenblut – und das könnt ihr jederzeit herauslassen.\n\n## Drei Drachenblut-Linien\nBeim Erwachen wählt ihr eure Rasse:\n- **Wyverngeboren:** schnell und giftig – Sturzflug aus der Luft, Giftodem und Stachelsalven\n- **Erzgeboren:** zäh wie ein Berg – Kristallklauen, Erdbeben und ein Panzer aus Kristall\n- **Himmelsgeboren:** Herr über Wind und Blitz – Kettenblitz, Windhose und heilendes Perlenlicht für eure Gruppe\n\n## Als Mensch\n- Ihr habt Drachenflügel und könnt fliegen (zweimal Leertaste).\n- Jede Rasse hat einen eigenen Drachenangriff: Giftstachel, Kristallfaust oder Perlenblitz.\n\n## Als Drache\n- Mit **U** verwandelt ihr euch in einen echten Drachen – und mit U wieder zurück.\n- Jede Rasse hat sieben eigene Fähigkeiten. Die stärkste ist eure Ultimative: **Himmelsjagd**, **Herz des Berges** oder **Zorn des Himmels**.\n- Die Drachen sind so detailliert wie unsere Drachen-Begleiter, bewegen sich lebendig, haben eigene Klänge und tragen sogar eure Rüstung.\n- Jede Fähigkeit hat ihre eigenen Effekte – von Kristallen, die aus dem Boden brechen, bis zur Gewitterwolke über dem Schlachtfeld."
+    },
+    {
       "datum": "2026-12-18T21:00",
       "bereich": "studios",
       "titel": "Changelog 18. Dezember: Drachen, neue Wege und mehr",
