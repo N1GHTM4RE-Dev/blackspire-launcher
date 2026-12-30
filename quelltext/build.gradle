@@ -1,0 +1,122 @@
+plugins {
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'blackspire.launcher'
+version = '0.16.0'
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+    // WebP-Decoder (reines Java) fuer die Mod-Symbole von Modrinth im Mod-Browser
+    implementation 'com.twelvemonkeys.imageio:imageio-webp:3.12.0'
+
+    // Tests (Anmeldung/Besitzpruefung, siehe src/test)
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+javafx {
+    version = '21.0.5'
+    modules = ['javafx.controls']
+}
+
+application {
+    // Start ohne Argumente = Fenster, mit "cli" = Konsolenmodus (siehe LIES_MICH.md)
+    mainClass = 'blackspire.launcher.Main'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Alles in eine JAR (ohne JavaFX-Plattformdateien wird das Fenster spaeter per jpackage gebuendelt)
+tasks.register('fatJar', Jar) {
+    archiveFileName = 'BlackSpire-Launcher.jar'
+    manifest { attributes 'Main-Class': 'blackspire.launcher.Main' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from { configurations.runtimeClasspath.findAll { it.name.endsWith('jar') }.collect { zipTree(it) } }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class'
+}
+
+// ---------------------------------------------------------------------------------------------
+// Auslieferung fuer Spieler (docs/LAUNCHER.md, Abschnitt "Installer"):
+//   gradlew.bat launcherOrdner   -> build/jpackage/Blackspire Launcher/  (fertiger Programmordner mit Java, ohne WiX)
+//   gradlew.bat installer        -> build/jpackage/Blackspire Launcher-<version>.exe  (braucht WiX Toolset 3)
+// Beide buendeln eine eigene, verkleinerte Java-Laufzeit: Spieler brauchen kein Java.
+def jpackageExe = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        .map { it.metadata.installationPath.file('bin/jpackage.exe').asFile.absolutePath }
+def jpackageInput = layout.buildDirectory.dir('jpackage/input')
+def jpackageDest = layout.buildDirectory.dir('jpackage')
+
+// Feste ID, damit neue Installer die alte Version ersetzen statt sie daneben zu installieren. Nie aendern.
+def upgradeUuid = '6f3c1a2e-8b4d-4e7a-9c61-2b5d0f7e4a13'
+
+def jpackageArgs = { String type ->
+    def v = project.version.toString()
+    [jpackageExe.get(), '--type', type,
+     '--name', 'Blackspire Launcher', '--app-version', v,
+     '--vendor', 'Blackspire Studios', '--copyright', 'Copyright (c) 2026 Blackspire Studios',
+     '--description', 'Blackspire Launcher - inoffizieller Launcher von Blackspire Studios',
+     '--icon', file('packaging/blackspire.ico').absolutePath,
+     '--input', jpackageInput.get().asFile.absolutePath,
+     '--main-jar', 'BlackSpire-Launcher.jar', '--main-class', 'blackspire.launcher.Main',
+     '--dest', jpackageDest.get().asFile.absolutePath,
+     '--add-modules', 'java.base,java.desktop,java.logging,java.net.http,java.xml,java.naming,java.scripting,' +
+             'java.management,jdk.management,jdk.unsupported,jdk.crypto.ec,jdk.crypto.cryptoki,jdk.zipfs,jdk.charsets,jdk.localedata,jdk.accessibility',
+     '--jlink-options', '--strip-debug --no-man-pages --no-header-files --compress=2']
+}
+
+tasks.register('jpackageVorbereiten', Copy) {
+    dependsOn 'fatJar'
+    from(tasks.named('fatJar'))
+    into jpackageInput
+    doFirst { delete jpackageDest }
+}
+
+tasks.register('launcherOrdner', Exec) {
+    group = 'auslieferung'
+    description = 'Programmordner mit BlackspireLauncher.exe und eigener Java-Laufzeit (ohne WiX)'
+    dependsOn 'jpackageVorbereiten'
+    commandLine jpackageArgs('app-image')
+}
+
+// Installation ohne Adminrechte nach %LOCALAPPDATA%, Startmenue + Desktop-Verknuepfung
+def installerFlags = ['--win-per-user-install', '--win-menu', '--win-menu-group', 'Blackspire Studios',
+                      '--win-shortcut', '--win-dir-chooser', '--win-upgrade-uuid', upgradeUuid]
+// WiX liegt nach "winget install WiXToolset.WiXToolset" meist nicht im PATH -> Standardordner ergaenzen
+def wixBin = file('C:/Program Files (x86)').listFiles()?.find { it.name.startsWith('WiX Toolset v3') }?.with { new File(it, 'bin') }
+
+tasks.register('installer', Exec) {
+    group = 'auslieferung'
+    description = 'Setup-.exe fuer Spieler (braucht WiX Toolset 3 im PATH)'
+    dependsOn 'jpackageVorbereiten'
+    if (wixBin?.isDirectory()) environment 'PATH', wixBin.absolutePath + File.pathSeparator + System.getenv('PATH')
+    commandLine jpackageArgs('exe') + installerFlags
+}
+
+// MSI fuer das Selbst-Update: gleiche Upgrade-UUID, der Launcher startet es sichtbar mit "msiexec /passive" (seit 0.16.0).
+// Zusammen bauen: gradlew.bat installer installerMsi
+tasks.register('installerMsi', Exec) {
+    group = 'auslieferung'
+    description = 'MSI-Paket fuer das stille Update im Launcher (braucht WiX Toolset 3)'
+    dependsOn 'jpackageVorbereiten'
+    mustRunAfter 'installer'
+    if (wixBin?.isDirectory()) environment 'PATH', wixBin.absolutePath + File.pathSeparator + System.getenv('PATH')
+    commandLine jpackageArgs('msi') + installerFlags
+}

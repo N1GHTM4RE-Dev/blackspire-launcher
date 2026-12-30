@@ -1,0 +1,767 @@
+/*
+ * Blackspire Launcher – V3-Oberflaeche (seit 0.13.0).
+ * Farben aus design/v3/design-tokens.json; Rahmen und Flaechen als Nine-Slice aus assets/v4/*.png (seit V4: abgeschraegte Metallrahmen, PNG in 2x, Slice in Quellpixeln)
+ * (PNG in doppelter Aufloesung; Slice in Quellpixeln: panel 34, tile 28, nav/primary 22, header 40, sonst 18).
+ * Aeltere Klassen (flaeche, karte, spielen, fusszeile, ...) bleiben fuer den Mod-Browser erhalten.
+ */
+.root {
+    -bs-bg: #0d0e14;
+    -bs-surface: #171a23;
+    -bs-raised: #242936;
+    -bs-border: #41495b;
+    -bs-text: #f0f2f8;
+    -bs-muted: #a8b0c2;
+    -bs-accent: #9369e5;
+    -bs-accent-hell: #c18aff;
+    -bs-focus: #bfa1ff;
+    -bs-ok: #75d6a4;
+    -bs-warn: #ffd27a;
+    -bs-error: #ff7b8a;
+    -fx-background-color: -bs-bg;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-text-fill: -bs-text;
+    -fx-focus-color: -bs-focus;
+    -fx-faint-focus-color: transparent;
+    -fx-accent: -bs-accent;
+    -fx-base: #1d2029;
+    -fx-control-inner-background: #12141b;
+}
+.label { -fx-text-fill: -bs-text; }
+
+/* ------------------------------------------------------------------ Grundflaeche */
+.wurzel {
+    -fx-background-color: #0b0c11;
+    -fx-background-image: url("assets/v4/metal-4k.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-border-color: #2b2f3c;
+    -fx-border-width: 1;
+}
+.shell { -fx-background-color: transparent; }
+
+/* ------------------------------------------------------------------ Kopf */
+.kopf {
+    -fx-padding: 0 10 0 0;
+    -fx-min-height: 84;
+    -fx-background-color: linear-gradient(to bottom, rgba(10,10,16,0.72), rgba(10,10,16,0.35));
+    -fx-border-color: transparent transparent linear-gradient(to right, rgba(147,105,229,0.0), rgba(193,138,255,0.75) 45%, rgba(147,105,229,0.0)) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 18, 0.2, 0, 4);
+}
+.kopf-logo {
+    -fx-padding: 0 70 0 22;
+    -fx-background-color: linear-gradient(to bottom, #2a2a36 0%, #15151d 45%, #0c0c12 100%), linear-gradient(to right, rgba(193,138,255,0.0) 60%, rgba(193,138,255,0.55) 100%);
+    -fx-background-insets: 0, 0 0 0 0;
+    -fx-shape: "M0 0 H100 L86 100 H0 Z"; -fx-scale-shape: true;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 18, 0.25, 4, 4);
+}
+.kopf-trenner { -fx-min-width: 1; -fx-pref-width: 1; -fx-max-width: 1; -fx-min-height: 34; -fx-max-height: 34; -fx-background-color: rgba(255,255,255,0.18); }
+.kopf-titel { -fx-font-size: 19px; -fx-text-fill: #d7dbe6; }
+.online-pille {
+    -fx-padding: 8 18 8 16; -fx-graphic-text-gap: 10; -fx-font-size: 17px;
+    -fx-background-color: rgba(20,22,30,0.92); -fx-background-radius: 20;
+    -fx-border-color: rgba(255,255,255,0.12); -fx-border-radius: 20;
+}
+.button.kopf-knopf { -fx-padding: 6; -fx-border-image-source: null; -fx-background-color: transparent; -fx-background-radius: 8; -fx-min-width: 46; -fx-min-height: 46; }
+.button.kopf-knopf:hover, .button.kopf-knopf:focus-visible { -fx-background-color: rgba(255,255,255,0.07); -fx-border-image-source: null; }
+.profil {
+    -fx-padding: 4 14 4 6; -fx-cursor: hand; -fx-background-radius: 10;
+    -fx-border-color: transparent; -fx-border-radius: 10;
+}
+.profil:hover { -fx-background-color: rgba(255,255,255,0.06); }
+.profil:focus-visible { -fx-border-color: -bs-focus; }
+.avatar {
+    -fx-min-width: 48; -fx-min-height: 48; -fx-max-width: 48; -fx-max-height: 48;
+    -fx-background-color: radial-gradient(radius 100%, #2a2440, #15141d); -fx-background-radius: 24;
+    -fx-border-color: rgba(220,210,240,0.6); -fx-border-radius: 24; -fx-border-width: 1.5;
+}
+.profil-name { -fx-font-size: 18px; -fx-font-family: "Segoe UI Semibold"; }
+.profil-unter { -fx-font-size: 14px; -fx-text-fill: #c9cedb; }
+.fenster-knoepfe { -fx-padding: 0 0 0 10; }
+.button.fenster-knopf { -fx-background-color: transparent; -fx-border-image-source: null; -fx-padding: 10 16; -fx-background-radius: 6; -fx-min-height: 0; }
+.button.fenster-knopf:hover { -fx-background-color: rgba(255,255,255,0.08); }
+.button.fenster-knopf.schliessen:hover { -fx-background-color: #b3304a; }
+
+/* ------------------------------------------------------------------ Seitenleiste */
+.seitenleiste-rahmen {
+    -fx-background-color: linear-gradient(to bottom, rgba(12,12,18,0.96), rgba(16,13,26,0.97));
+    -fx-border-color: transparent rgba(255,255,255,0.07) transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+.seitenleiste { -fx-padding: 18 10 12 10; }
+.nav { -fx-spacing: 6; }
+.toggle-button.nav-eintrag {
+    -fx-background-color: transparent; -fx-padding: 0 2 0 8; -fx-font-size: 18px;
+    -fx-text-fill: #dfe2ec; -fx-alignment: center-left; -fx-cursor: hand;
+    -fx-border-image-source: null; -fx-border-color: transparent; -fx-border-width: 12;
+    -fx-min-height: 54;
+}
+.toggle-button.nav-eintrag .label { -fx-font-size: 18px; -fx-text-fill: #eceef5; }
+.toggle-button.nav-eintrag:hover {
+    -fx-border-image-source: url("assets/v4/nav-hover.png");
+    -fx-border-image-slice: 22 fill; -fx-border-image-width: 12;
+}
+.toggle-button.nav-eintrag:selected {
+    -fx-border-image-source: url("assets/v4/nav-selected.png");
+    -fx-border-image-slice: 22 fill; -fx-border-image-width: 12;
+    -fx-effect: dropshadow(gaussian, rgba(147,105,229,0.45), 16, 0.15, 0, 0);
+}
+.toggle-button.nav-eintrag:selected .label { -fx-text-fill: white; -fx-font-family: "Segoe UI Semibold"; }
+.toggle-button.nav-eintrag:focus-visible { -fx-border-image-source: url("assets/v4/nav-focused.png"); -fx-border-image-slice: 22 fill; -fx-border-image-width: 12; }
+.toggle-button.nav-eintrag:selected:focus-visible { -fx-border-image-source: url("assets/v4/nav-selected.png"); }
+.bereit-karte {
+    -fx-padding: 2 4; -fx-cursor: hand;
+    -fx-border-image-source: url("assets/v4/tile-normal.png");
+    -fx-border-image-slice: 28 fill; -fx-border-image-width: 12;
+}
+.bereit-karte:hover { -fx-border-image-source: url("assets/v4/tile-hover.png"); }
+.bereit-text { -fx-text-fill: -bs-ok; -fx-font-size: 14px; -fx-graphic-text-gap: 7; }
+
+/* ------------------------------------------------------------------ Statusleiste */
+.fuss {
+    -fx-padding: 8 22 8 22;
+    -fx-background-color: linear-gradient(to bottom, rgba(18,16,26,0.97), rgba(10,10,15,0.98));
+    -fx-border-color: linear-gradient(to right, rgba(147,105,229,0.0), rgba(193,138,255,0.6) 50%, rgba(147,105,229,0.0)) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.fuss-symbol {
+    -fx-min-width: 48; -fx-min-height: 48; -fx-max-width: 48; -fx-max-height: 48;
+    -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 10;
+}
+.status-text { -fx-text-fill: #c9cedb; -fx-font-size: 14px; }
+.fuss-zahl { -fx-font-size: 16px; -fx-text-fill: #e4e7ef; }
+.button.fuss-link {
+    -fx-background-color: rgba(20,22,30,0.9); -fx-background-radius: 6;
+    -fx-border-color: rgba(255,255,255,0.12); -fx-border-radius: 6; -fx-border-image-source: null;
+    -fx-padding: 8 14; -fx-text-fill: #dfe2ec;
+}
+
+/* ------------------------------------------------------------------ Seiten */
+.inhalt { -fx-padding: 14 20 14 20; }
+.seite { -fx-spacing: 14; }
+.seite-kopf { -fx-padding: 2 0 2 4; }
+.seite-unter { -fx-font-size: 18px; -fx-text-fill: #d6d9e3; -fx-effect: dropshadow(gaussian, black, 6, 0.4, 0, 1); }
+.seiten-banner { -fx-padding: 0; }
+.seiten-scroll, .seiten-scroll > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.seiten-scroll { -fx-padding: 0 6 0 0; }
+
+/* Paneele */
+.panel {
+    -fx-padding: 2 6 4 6; -fx-spacing: 10;
+    -fx-border-image-source: url("assets/v4/panel-normal.png");
+    -fx-border-image-slice: 34 fill; -fx-border-image-width: 14;
+}
+.panel-kopf { -fx-padding: 0 0 6 0; -fx-border-color: transparent transparent rgba(255,255,255,0.08) transparent; -fx-border-width: 0 0 1 0; }
+.panel-titel { -fx-font-size: 21px; -fx-font-family: "Segoe UI Semibold"; }
+.panel-unter { -fx-font-size: 15px; -fx-text-fill: #c4c9d6; }
+.klein { -fx-text-fill: #b9bfcd; -fx-font-size: 14px; }
+.wert { -fx-text-fill: #e8eaf1; -fx-font-size: 16px; }
+.schluessel { -fx-text-fill: #eef0f6; -fx-font-size: 16px; -fx-font-family: "Segoe UI Semibold"; }
+.zeilen-titel { -fx-font-size: 17px; -fx-font-family: "Segoe UI Semibold"; }
+.zeilen-titel-gross { -fx-font-size: 20px; -fx-font-family: "Segoe UI Semibold"; }
+.filter-titel { -fx-font-size: 15px; -fx-font-family: "Segoe UI Semibold"; -fx-padding: 4 0 0 0; }
+.ok-text { -fx-text-fill: -bs-ok; -fx-font-size: 14px; -fx-graphic-text-gap: 6; }
+.ok-text-gross { -fx-text-fill: #e8eaf1; -fx-font-size: 18px; -fx-graphic-text-gap: 12; }
+.warn-text { -fx-text-fill: -bs-warn; -fx-font-size: 15px; -fx-graphic-text-gap: 8; }
+.fehler-text { -fx-text-fill: -bs-error; -fx-font-size: 14px; }
+.leer-hinweis { -fx-text-fill: #b9bfcd; -fx-font-size: 15px; -fx-padding: 12 4; }
+.mono, .mono-klein { -fx-font-family: "Consolas"; }
+.mono-klein { -fx-font-size: 12px; -fx-text-fill: -bs-muted; }
+.hinweis-zeile {
+    -fx-padding: 9 12; -fx-font-size: 15px; -fx-text-fill: #d8dbe6; -fx-graphic-text-gap: 10;
+    -fx-background-color: rgba(147,105,229,0.08); -fx-background-radius: 6;
+    -fx-border-color: rgba(193,138,255,0.25); -fx-border-radius: 6;
+}
+.aktionsleiste {
+    -fx-padding: 0 8;
+    -fx-border-image-source: url("assets/v4/panel-normal.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 12;
+}
+.trennlinie { -fx-min-height: 1; -fx-max-height: 1; -fx-background-color: rgba(255,255,255,0.14); }
+
+/* Chips und Markierungen */
+.chip {
+    -fx-padding: 3 10; -fx-font-size: 14px; -fx-text-fill: #dfe2ec; -fx-graphic-text-gap: 6;
+    -fx-background-color: rgba(36,41,54,0.92); -fx-background-radius: 5;
+    -fx-border-color: rgba(255,255,255,0.14); -fx-border-radius: 5;
+}
+.chip-version { -fx-font-size: 16px; -fx-padding: 3 12; }
+.chip-ok { -fx-text-fill: -bs-ok; -fx-background-color: rgba(14,32,24,0.9); -fx-border-color: rgba(117,214,164,0.55); }
+.chip-tag { -fx-text-fill: #e9dcff; -fx-font-size: 12px; -fx-background-color: rgba(103,53,165,0.75); -fx-border-color: rgba(193,138,255,0.55); }
+.badge {
+    -fx-min-width: 26; -fx-min-height: 26; -fx-padding: 0 7; -fx-alignment: center;
+    -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;
+    -fx-background-color: linear-gradient(to bottom, #a77bf0, #7442c8); -fx-background-radius: 11;
+    -fx-effect: dropshadow(gaussian, rgba(147,105,229,0.6), 8, 0.2, 0, 0);
+}
+
+/* ------------------------------------------------------------------ Knoepfe */
+.button {
+    -fx-background-color: transparent; -fx-text-fill: -bs-text; -fx-font-size: 15px;
+    -fx-padding: 0 8; -fx-cursor: hand; -fx-graphic-text-gap: 9; -fx-min-height: 38;
+    -fx-border-image-source: url("assets/v4/secondary-normal.png");
+    -fx-border-image-slice: 18 fill; -fx-border-image-width: 10;
+}
+.button:hover { -fx-border-image-source: url("assets/v4/secondary-hover.png"); }
+.button:pressed { -fx-border-image-source: url("assets/v4/secondary-pressed.png"); }
+.button:focus-visible { -fx-border-image-source: url("assets/v4/secondary-focused.png"); }
+.button:disabled { -fx-opacity: 0.5; -fx-border-image-source: url("assets/v4/secondary-disabled.png"); }
+/* Hauptknopf: V4-Metallknopf in Violett (abgeschraegt, heller Rand) mit violettem Leuchten */
+.button.primaer, .button.spielen {
+    -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 16px; -fx-text-fill: white; -fx-padding: 0 12;
+    /* Flaeche hell wie in den Vorlagen (CSS-Verlauf), Rand und Fase aus dem V4-Knopf (ohne fill) */
+    -fx-background-color: linear-gradient(to bottom, #a46bfa 0%, #8247ea 45%, #6a33d2 100%);
+    -fx-background-insets: 2; -fx-background-radius: 5;
+    -fx-border-image-source: url("assets/v4/primary-normal.png"); -fx-border-image-slice: 22; -fx-border-image-width: 10;
+    -fx-effect: dropshadow(gaussian, rgba(140,80,240,0.55), 14, 0.15, 0, 0);
+}
+.button.primaer:hover, .button.spielen:hover { -fx-background-color: linear-gradient(to bottom, #b37ffc 0%, #9157f2 45%, #7740dc 100%); -fx-border-image-source: url("assets/v4/primary-hover.png"); -fx-effect: dropshadow(gaussian, rgba(160,100,255,0.75), 18, 0.2, 0, 0); }
+.button.primaer:pressed, .button.spielen:pressed { -fx-background-color: linear-gradient(to bottom, #7a42dc, #5a28b8); -fx-border-image-source: url("assets/v4/primary-pressed.png"); }
+.button.primaer:focus-visible, .button.spielen:focus-visible { -fx-border-image-source: url("assets/v4/primary-focused.png"); }
+.button.primaer:disabled, .button.spielen:disabled { -fx-border-image-source: url("assets/v4/primary-disabled.png"); -fx-opacity: 0.55; -fx-effect: null; }
+.button.gefahr { -fx-border-image-source: url("assets/v4/danger-normal.png"); -fx-text-fill: white; -fx-font-weight: bold; }
+.button.gefahr:hover { -fx-border-image-source: url("assets/v4/danger-hover.png"); }
+.button.gefahr:pressed { -fx-border-image-source: url("assets/v4/danger-pressed.png"); }
+.button.gefahr:focus-visible { -fx-border-image-source: url("assets/v4/danger-focused.png"); }
+.button.gefahr:disabled { -fx-border-image-source: url("assets/v4/danger-disabled.png"); }
+.button.gross-knopf { -fx-font-size: 20px; -fx-padding: 0 22; -fx-min-height: 46; }
+.button.gross-knopf .label { -fx-font-size: 20px; -fx-text-fill: white; }
+.button.klein-knopf { -fx-padding: 0 6; -fx-font-size: 14px; -fx-min-height: 34; }
+.button.primaer.klein-knopf { -fx-padding: 0 18; -fx-font-size: 15px; }
+.button.primaer.icon-knopf { -fx-padding: 0; -fx-min-width: 58; -fx-min-height: 40; }
+.button.quadrat-knopf { -fx-padding: 0 4; -fx-min-width: 38; }
+.button.icon-knopf { -fx-padding: 0; -fx-min-width: 38; }
+.button.link-knopf { -fx-border-image-source: null; -fx-padding: 4 6; -fx-min-height: 0; -fx-text-fill: #d9dce6; -fx-graphic-text-gap: 8; }
+.button.link-knopf:hover { -fx-text-fill: -bs-accent-hell; -fx-border-image-source: null; }
+.button.link-knopf:focus-visible { -fx-border-image-source: null; -fx-underline: true; }
+.button.punkt, .button.punkt-aktiv {
+    -fx-border-image-source: null; -fx-padding: 0; -fx-min-height: 11; -fx-min-width: 11; -fx-min-height: 11; -fx-max-width: 11; -fx-max-height: 11;
+    -fx-background-radius: 6; -fx-background-color: rgba(255,255,255,0.35);
+}
+.button.punkt-aktiv { -fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(193,138,255,0.9), 8, 0.4, 0, 0); }
+.button.punkt:hover { -fx-background-color: rgba(255,255,255,0.7); -fx-border-image-source: null; }
+.button.punkt:focus-visible, .button.punkt-aktiv:focus-visible { -fx-border-image-source: null; -fx-border-color: -bs-focus; -fx-border-radius: 6; }
+.button.login-knopf { -fx-font-size: 22px; -fx-padding: 0 14; -fx-min-height: 58; }
+
+/* Reiter */
+.reiter-leiste { -fx-spacing: 8; }
+.toggle-button.reiter, .toggle-button.reiter-klein, .toggle-button.login-reiter {
+    -fx-background-color: transparent; -fx-text-fill: #e6e8f0; -fx-font-size: 17px; -fx-padding: 0 14; -fx-cursor: hand;
+    -fx-graphic-text-gap: 12; -fx-min-height: 44;
+    -fx-border-image-source: url("assets/v4/tab-normal.png"); -fx-border-image-slice: 18 fill; -fx-border-image-width: 10;
+}
+.toggle-button.reiter:hover, .toggle-button.reiter-klein:hover, .toggle-button.login-reiter:hover { -fx-border-image-source: url("assets/v4/tab-hover.png"); }
+.toggle-button.reiter:focus-visible, .toggle-button.reiter-klein:focus-visible, .toggle-button.login-reiter:focus-visible { -fx-border-image-source: url("assets/v4/tab-focused.png"); }
+.toggle-button.reiter:selected, .toggle-button.reiter-klein:selected, .toggle-button.login-reiter:selected {
+    -fx-border-image-source: url("assets/v4/tab-selected.png"); -fx-text-fill: white; -fx-font-family: "Segoe UI Semibold";
+    -fx-effect: dropshadow(gaussian, rgba(147,105,229,0.4), 12, 0.15, 0, 0);
+}
+.toggle-button.login-reiter:disabled { -fx-opacity: 0.55; -fx-border-image-source: url("assets/v4/tab-disabled.png"); }
+.reiter-gruppe {
+    -fx-padding: -6;
+    -fx-border-image-source: url("assets/v4/panel-normal.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 10;
+}
+.toggle-button.reiter-klein { -fx-border-image-source: null; -fx-border-color: transparent; -fx-border-width: 10; -fx-font-size: 17px; -fx-padding: 0 12; -fx-min-height: 44; }
+.toggle-button.ansicht-knopf {
+    -fx-background-color: transparent; -fx-padding: 0 2; -fx-min-height: 38; -fx-min-width: 40;
+    -fx-border-image-source: url("assets/v4/secondary-normal.png"); -fx-border-image-slice: 18 fill; -fx-border-image-width: 10;
+}
+.toggle-button.ansicht-knopf:selected { -fx-border-image-source: url("assets/v4/secondary-selected.png"); }
+.toggle-button.kategorie {
+    -fx-background-color: transparent; -fx-text-fill: #e6e8f0; -fx-font-size: 16px; -fx-alignment: center-left;
+    -fx-padding: -4 0 -4 2; -fx-graphic-text-gap: 14; -fx-cursor: hand; -fx-border-image-source: null; -fx-min-height: 34;
+    -fx-border-color: transparent; -fx-border-width: 10;
+}
+.toggle-button.kategorie:hover { -fx-background-color: rgba(255,255,255,0.05); }
+.toggle-button.kategorie:selected {
+    -fx-text-fill: white;
+    -fx-border-image-source: url("assets/v4/nav-selected.png"); -fx-border-image-slice: 22 fill; -fx-border-image-width: 10;
+}
+.toggle-button.kategorie:focus-visible { -fx-border-image-source: url("assets/v4/nav-focused.png"); -fx-border-image-slice: 22 fill; -fx-border-image-width: 10; }
+
+/* ------------------------------------------------------------------ Eingaben */
+.text-field, .combo-box, .spinner .text-field {
+    -fx-background-color: transparent; -fx-text-fill: -bs-text; -fx-prompt-text-fill: #9aa1b2; -fx-font-size: 16px;
+    -fx-padding: 0 4; -fx-highlight-fill: #6b3fc4; -fx-min-height: 40;
+    -fx-border-image-source: url("assets/v4/input-normal.png"); -fx-border-image-slice: 18 fill; -fx-border-image-width: 10;
+}
+.text-field:hover, .combo-box:hover { -fx-border-image-source: url("assets/v4/input-hover.png"); }
+.text-field:focused, .combo-box:focused, .combo-box:showing { -fx-border-image-source: url("assets/v4/input-focused.png"); }
+.text-field:disabled, .combo-box:disabled { -fx-opacity: 0.5; }
+.text-field.suchfeld { -fx-padding: 0 4 0 32; }
+.text-field.login-feld { -fx-padding: 0 6 0 42; -fx-font-size: 17px; -fx-min-height: 52; }
+.text-field.ram-feld { -fx-font-size: 20px; -fx-alignment: center-right; -fx-pref-width: 120; }
+.combo-box { -fx-padding: -6 -4; }
+.combo-box > .list-cell { -fx-text-fill: -bs-text; -fx-background-color: transparent; -fx-padding: 6 8; }
+.combo-box > .arrow-button { -fx-background-color: transparent; -fx-padding: 0 10 0 4; }
+.combo-box > .arrow-button > .arrow { -fx-background-color: #cfd3df; }
+.combo-box-popup > .list-view {
+    -fx-background-color: #161821; -fx-border-color: #41495b; -fx-border-radius: 6; -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 16, 0.2, 0, 4);
+}
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell { -fx-background-color: transparent; -fx-text-fill: #e4e7ef; -fx-padding: 7 12; }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover { -fx-background-color: rgba(147,105,229,0.25); }
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected { -fx-background-color: rgba(147,105,229,0.5); }
+
+/* Haekchen */
+.check-box { -fx-text-fill: #e4e7ef; -fx-font-size: 16px; -fx-label-padding: 0 0 0 10; }
+.check-box > .box {
+    -fx-background-color: #12141b; -fx-background-radius: 4; -fx-padding: 4;
+    -fx-border-color: #59617a; -fx-border-radius: 4; -fx-border-width: 1.2;
+}
+.check-box:hover > .box { -fx-border-color: -bs-accent-hell; }
+.check-box:focus-visible > .box { -fx-border-color: -bs-focus; -fx-border-width: 2; }
+.check-box:selected > .box { -fx-background-color: linear-gradient(to bottom, #a77bf0, #7442c8); -fx-border-color: #c18aff; }
+.check-box:selected > .box > .mark { -fx-background-color: white; }
+.check-box > .box > .mark { -fx-background-color: transparent; }
+
+/* Schalter (CheckBox mit Schalter-Optik) */
+.check-box.schalter { -fx-label-padding: 0; -fx-padding: 0; }
+.check-box.schalter > .box {
+    -fx-background-color: #2a2e3b; -fx-background-radius: 12; -fx-border-color: #4a5165; -fx-border-radius: 12; -fx-border-width: 1;
+    -fx-padding: 3 23 3 3;
+}
+.check-box.schalter > .box > .mark {
+    -fx-shape: "M 0 8 A 8 8 0 1 0 16 8 A 8 8 0 1 0 0 8 Z"; -fx-padding: 8; -fx-background-color: #d7dae4;
+}
+.check-box.schalter:selected > .box {
+    -fx-background-color: linear-gradient(to right, #7442c8, #a77bf0); -fx-border-color: #c18aff; -fx-padding: 3 3 3 23;
+    -fx-effect: dropshadow(gaussian, rgba(147,105,229,0.55), 8, 0.2, 0, 0);
+}
+.check-box.schalter:selected > .box > .mark { -fx-background-color: white; }
+.check-box.schalter:focus-visible > .box { -fx-border-color: -bs-focus; -fx-border-width: 2; }
+.schalter-zeile { -fx-padding: 10 4; -fx-cursor: hand; -fx-border-color: transparent transparent rgba(255,255,255,0.06) transparent; }
+
+/* Schieberegler */
+.slider .track {
+    -fx-background-color: linear-gradient(to right, #7442c8, #a77bf0); -fx-background-radius: 4; -fx-pref-height: 8; -fx-padding: 3;
+}
+.slider .thumb {
+    -fx-background-color: radial-gradient(radius 100%, white 20%, #c18aff 55%, #7442c8 100%);
+    -fx-background-radius: 12; -fx-padding: 11; -fx-effect: dropshadow(gaussian, rgba(193,138,255,0.9), 12, 0.3, 0, 0);
+}
+.slider:focused .thumb { -fx-background-color: radial-gradient(radius 100%, white 30%, #d9c2ff 60%, #7442c8 100%); }
+
+/* Fortschritt */
+.progress-bar { -fx-pref-height: 12; }
+.progress-bar > .track { -fx-background-color: #242936; -fx-background-radius: 6; -fx-background-insets: 0; -fx-border-color: rgba(255,255,255,0.06); -fx-border-radius: 6; }
+.progress-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #6a36c2, #b07dff); -fx-background-radius: 6; -fx-background-insets: 1;
+    -fx-padding: 4; -fx-effect: dropshadow(gaussian, rgba(176,125,255,0.7), 8, 0.3, 0, 0);
+}
+.progress-bar.gross-balken { -fx-pref-height: 14; }
+
+/* Scrollen */
+.scroll-bar { -fx-background-color: transparent; -fx-padding: 1; }
+.scroll-bar .thumb { -fx-background-color: rgba(193,138,255,0.35); -fx-background-radius: 6; }
+.scroll-bar .thumb:hover { -fx-background-color: rgba(193,138,255,0.6); }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; -fx-shape: null; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; }
+.list-view .corner, .scroll-pane .corner { -fx-background-color: transparent; }
+
+/* Listen */
+.list-view { -fx-background-color: rgba(10,11,16,0.85); -fx-background-radius: 6; -fx-border-color: rgba(255,255,255,0.08); -fx-border-radius: 6; }
+.list-cell { -fx-background-color: transparent; -fx-text-fill: #e4e7ef; -fx-padding: 4 8; }
+.list-cell:filled:selected { -fx-background-color: rgba(147,105,229,0.3); }
+.protokoll { -fx-font-family: "Consolas"; -fx-font-size: 12px; }
+.protokoll .list-cell { -fx-font-family: "Consolas"; -fx-font-size: 12px; -fx-text-fill: #c9cedb; -fx-padding: 1 8; }
+.protokoll .list-cell:filled:selected { -fx-background-color: rgba(147,105,229,0.3); }
+.protokoll .list-cell.log-warn { -fx-text-fill: -bs-warn; }
+.protokoll .list-cell.log-error { -fx-text-fill: -bs-error; }
+.protokoll .list-cell.log-launcher { -fx-text-fill: #c9a8ff; }
+.protokoll .list-cell.log-debug { -fx-text-fill: #7f8699; }
+.protokoll .placeholder .label { -fx-text-fill: -bs-muted; }
+
+/* ------------------------------------------------------------------ Dashboard */
+.hero {
+    -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28; -fx-border-image-width: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 18, 0.2, 0, 6);
+}
+.hero-schatten { -fx-background-color: linear-gradient(to right, rgba(10,9,16,0.96) 0%, rgba(10,9,16,0.82) 32%, rgba(10,9,16,0.0) 62%); -fx-background-radius: 12; }
+.hero-titel { -fx-font-size: 40px; -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, black, 10, 0.3, 0, 2); }
+.hero-text { -fx-font-size: 20px; -fx-text-fill: #e2e4ec; -fx-line-spacing: 2; }
+.news-zeile { -fx-padding: 3 4; -fx-border-color: transparent transparent rgba(255,255,255,0.07) transparent; }
+.klickbar { -fx-cursor: hand; }
+.news-zeile.klickbar:hover { -fx-background-color: rgba(147,105,229,0.08); -fx-background-radius: 6; }
+.pack-zeile {
+    -fx-padding: -4 4 -4 -4;
+    -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 12;
+}
+.pack-zeile:hover { -fx-border-image-source: url("assets/v4/tile-hover.png"); }
+.kachel {
+    -fx-padding: 0 6 0 2;
+    -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 12;
+}
+.kachel.klickbar:hover { -fx-border-image-source: url("assets/v4/tile-hover.png"); }
+.kachel:focus-visible { -fx-border-image-source: url("assets/v4/tile-focused.png"); }
+.kachel-symbol {
+    -fx-min-width: 90; -fx-min-height: 90; -fx-max-width: 90; -fx-max-height: 90;
+    -fx-border-image-source: url("assets/v4/panel-normal.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 12;
+}
+.kachel-zahl { -fx-font-size: 26px; -fx-font-family: "Segoe UI Semibold"; }
+.kachel-titel { -fx-font-size: 21px; -fx-font-family: "Segoe UI Semibold"; }
+.kachel-unter { -fx-font-size: 17px; -fx-text-fill: #d2d6e0; }
+.kachel-label { -fx-font-size: 16px; -fx-text-fill: #d6d9e3; }
+
+.news-titel { -fx-font-size: 18px; -fx-font-family: "Segoe UI Semibold"; }
+.news-text { -fx-font-size: 14px; -fx-text-fill: #d2d6e0; }
+.pack-titel { -fx-font-size: 22px; -fx-font-family: "Segoe UI Semibold"; }
+.pack-unter { -fx-font-size: 15px; -fx-text-fill: #cfd3de; }
+.status-zeile { -fx-font-size: 16px; -fx-text-fill: #eef0f6; -fx-graphic-text-gap: 10; }
+.listen-symbol {
+    -fx-min-width: 56; -fx-min-height: 56; -fx-max-width: 56; -fx-max-height: 56;
+    -fx-border-image-source: url("assets/v4/panel-normal.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 10;
+}
+.button.stern-knopf {
+    -fx-border-image-source: null; -fx-padding: 4; -fx-min-height: 0; -fx-background-radius: 6;
+    -fx-background-color: rgba(10,10,16,0.35);
+}
+.button.stern-knopf:hover { -fx-border-image-source: null; -fx-background-color: rgba(10,10,16,0.7); }
+.button.stern-knopf:focus-visible { -fx-border-image-source: null; -fx-border-color: -bs-focus; -fx-border-radius: 6; }
+.zaehler {
+    -fx-font-size: 13px; -fx-text-fill: #dfe2ec; -fx-padding: 1 8; -fx-alignment: center-right;
+    -fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 4;
+}
+.toggle-button.kategorie:selected .zaehler { -fx-background-color: rgba(255,255,255,0.18); -fx-text-fill: white; }
+
+/* ------------------------------------------------------------------ Bibliothek und Karten */
+
+.spiel-karte, .inhalt-karte {
+    -fx-padding: -9;
+    -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 12;
+}
+.spiel-karte:hover, .inhalt-karte:hover { -fx-border-image-source: url("assets/v4/tile-hover.png"); }
+.spiel-karte.hervorgehoben { -fx-border-image-source: url("assets/v4/tile-selected.png"); -fx-effect: dropshadow(gaussian, rgba(147,105,229,0.45), 18, 0.15, 0, 0); }
+.karte-inhalt { -fx-padding: 10 14 12 14; }
+.karte-titel { -fx-font-size: 19px; -fx-font-family: "Segoe UI Semibold"; }
+.karte-titel-gross { -fx-font-size: 20px; -fx-font-family: "Segoe UI Semibold"; }
+.karte-text { -fx-font-size: 14px; -fx-text-fill: #d2d6e0; }
+.cover-schatten { -fx-background-color: linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0.55)); }
+.cover-titel { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, black, 12, 0.4, 0, 2); }
+.cover-unter { -fx-font-size: 16px; -fx-text-fill: #e2e4ec; -fx-effect: dropshadow(gaussian, black, 8, 0.4, 0, 1); }
+.rund-symbol {
+    -fx-background-color: #12141b; -fx-background-radius: 50; -fx-border-color: rgba(193,138,255,0.55); -fx-border-radius: 50; -fx-border-width: 1.5;
+}
+.listen-zeile {
+    -fx-padding: 0 4;
+    -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 10;
+}
+.tabelle { -fx-spacing: 0; }
+.tabelle-kopfzeile { -fx-padding: 8 14; -fx-background-color: rgba(255,255,255,0.04); -fx-background-radius: 6 6 0 0; }
+.tabelle-kopf { -fx-text-fill: #d6d9e3; -fx-font-size: 16px; }
+.tabelle-zeile { -fx-padding: 7 14; -fx-border-color: transparent transparent rgba(255,255,255,0.07) transparent; }
+.tabelle-zeile:hover { -fx-background-color: rgba(147,105,229,0.07); }
+.banner { -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28; -fx-border-image-width: 10; }
+.banner-schatten { -fx-background-color: linear-gradient(to right, rgba(10,9,16,0.92) 0%, rgba(10,9,16,0.7) 38%, rgba(10,9,16,0.0) 70%); -fx-background-radius: 10; }
+.banner-text { -fx-font-size: 17px; -fx-text-fill: #e2e4ec; }
+.banner .hero-titel { -fx-font-size: 34px; }
+
+/* ------------------------------------------------------------------ Downloads */
+.vorgang-karte {
+    -fx-padding: 2 4;
+    -fx-border-image-source: url("assets/v4/tile-selected.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 12;
+}
+.sparkline { -fx-stroke: #c18aff; -fx-stroke-width: 2; -fx-effect: dropshadow(gaussian, rgba(193,138,255,0.8), 6, 0.3, 0, 0); }
+.sparkline-flaeche { -fx-background-color: linear-gradient(to bottom, rgba(147,105,229,0.12), rgba(147,105,229,0.0)); -fx-background-radius: 6; }
+.statistik-zahl { -fx-font-size: 22px; -fx-font-family: "Segoe UI Semibold"; }
+.statistik-zeile { -fx-padding: 6 0; -fx-border-color: transparent transparent rgba(255,255,255,0.06) transparent; }
+
+/* ------------------------------------------------------------------ Account / Login */
+.login-vollbild {
+    -fx-background-color: #0a0a10;
+    -fx-background-image: url("assets/premium/login.jpg");
+    -fx-background-size: cover;
+}
+.login-seite { -fx-padding: 0; }
+.login-kopf { -fx-padding: 8 8 8 18; -fx-background-color: rgba(8,8,12,0.75); -fx-border-color: transparent transparent rgba(255,255,255,0.08) transparent; }
+.login-kopf-titel { -fx-font-size: 17px; -fx-font-weight: bold; }
+.login-karte {
+    -fx-padding: 22 34 16 34; -fx-min-width: 620;
+    -fx-border-image-source: url("assets/v4/panel-focused.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 30, 0.25, 0, 10);
+}
+.login-reiter-leiste {
+    -fx-padding: -6;
+    -fx-border-image-source: url("assets/v4/input-normal.png"); -fx-border-image-slice: 18 fill; -fx-border-image-width: 10;
+}
+.toggle-button.login-reiter { -fx-font-size: 16px; -fx-padding: 0 10; -fx-min-height: 46; }
+.login-fuss { -fx-text-fill: #c9a8ff; -fx-font-size: 14px; -fx-graphic-text-gap: 10; }
+.login-infos {
+    -fx-padding: 0 10;
+    -fx-border-image-source: url("assets/v4/panel-normal.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 14;
+}
+.login-info { -fx-padding: 14 4; -fx-border-color: transparent transparent rgba(255,255,255,0.08) transparent; }
+
+/* ------------------------------------------------------------------ Menues, Tooltips, Dialoge */
+.context-menu {
+    -fx-background-color: #161821; -fx-background-radius: 8; -fx-padding: 6;
+    -fx-border-color: #41495b; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 18, 0.2, 0, 4);
+}
+.menu-item { -fx-padding: 8 14; -fx-background-radius: 5; }
+.menu-item .label { -fx-text-fill: #e4e7ef; -fx-font-size: 15px; }
+.menu-item:focused { -fx-background-color: rgba(147,105,229,0.35); }
+.menu-item:disabled .label { -fx-text-fill: -bs-muted; }
+.separator-menu-item .line { -fx-border-color: rgba(255,255,255,0.1) transparent transparent transparent; }
+.tooltip {
+    -fx-background-color: #1b1e28; -fx-text-fill: #e4e7ef; -fx-font-size: 13px; -fx-background-radius: 6;
+    -fx-border-color: #41495b; -fx-border-radius: 6; -fx-padding: 7 10;
+}
+.dialog-pane, .dialog-pane > .content { -fx-background-color: #161821; }
+.dialog-pane > .header-panel { -fx-background-color: #1e2130; }
+.dialog-pane > .header-panel .label { -fx-text-fill: -bs-text; -fx-font-size: 16px; -fx-font-weight: bold; }
+.dialog-pane > .content.label { -fx-text-fill: #d8dbe6; }
+.dialog-pane .button-bar .button { -fx-min-width: 90; }
+
+/* ------------------------------------------------------------------ Mod-Browser-Fenster (eigenes Fenster) */
+.flaeche { -fx-background-color: rgba(18,20,28,0.88); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.08); -fx-border-radius: 8; -fx-padding: 14; }
+.karte { -fx-padding: 12; -fx-border-image-source: url("assets/v4/tile-normal.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 12; }
+.fusszeile { -fx-padding: 4 2; }
+.update-hinweis { -fx-text-fill: -bs-warn; -fx-font-size: 13px; }
+.modpack-liste, .modpack-liste > .viewport { -fx-background-color: transparent; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; }
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent; -fx-padding: 6 16;
+    -fx-border-image-source: url("assets/v4/tab-normal.png"); -fx-border-image-slice: 18 fill; -fx-border-image-width: 10;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected { -fx-border-image-source: url("assets/v4/tab-selected.png"); }
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label { -fx-text-fill: #e4e7ef; -fx-font-size: 14px; }
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator { -fx-border-color: transparent; }
+
+/* Einstellungen: Reiter ueber die ganze Breite, Info-Chips der Java-Konfiguration (0.13.0) */
+.toggle-button.reiter-breit { -fx-alignment: center; }
+.info-chip {
+    -fx-padding: 4 10; -fx-background-color: rgba(255,255,255,0.04); -fx-background-radius: 4;
+    -fx-border-color: rgba(255,255,255,0.12); -fx-border-radius: 4;
+}
+.chip-schluessel { -fx-font-size: 13px; -fx-text-fill: #eef0f6; -fx-font-family: "Segoe UI Semibold"; }
+.chip-wert { -fx-font-size: 13px; -fx-text-fill: #c9cdd8; }
+
+.news-zeile .chip-tag { -fx-padding: 0 7; -fx-font-size: 11px; }
+
+/* ------------------------------------------------------------------ V4: Fortschritt, Metall-Grund */
+.progress-bar > .track {
+    -fx-background-color: transparent; -fx-background-insets: 0;
+    -fx-border-image-source: url("assets/v4/track-normal.png"); -fx-border-image-slice: 8 fill; -fx-border-image-width: 4;
+}
+.progress-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #7936d1, #b57bff 70%, #e3b4ff); -fx-background-insets: 1; -fx-background-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(170,110,255,0.7), 8, 0.2, 0, 0);
+}
+
+/* ------------------------------------------------------------------ V4: Dialoge, Benachrichtigungen, Projektdetails */
+.panel.dialog {
+    -fx-padding: 18 22 16 22; -fx-spacing: 16;
+    -fx-border-image-source: url("assets/v4/panel-focused.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 17;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 28, 0.25, 0, 8);
+}
+.panel.dialog-fehler { -fx-effect: dropshadow(gaussian, rgba(255,80,110,0.35), 26, 0.2, 0, 0); }
+.dialog-titel { -fx-font-size: 12px; -fx-text-fill: -bs-accent-hell; -fx-font-family: "Segoe UI Semibold"; }
+.dialog-fehler .dialog-titel { -fx-text-fill: #ff9aa6; }
+.dialog-kopf { -fx-font-size: 20px; -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: white; }
+.dialog-text { -fx-font-size: 15px; -fx-text-fill: #d6d9e3; -fx-line-spacing: 2; }
+.panel.benachrichtigungen {
+    -fx-padding: 8 12 10 12;
+    -fx-border-image-source: url("assets/v4/panel-focused.png"); -fx-border-image-slice: 34 fill; -fx-border-image-width: 17;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 24, 0.2, 0, 8);
+}
+.details-symbol {
+    -fx-padding: 6; -fx-min-width: 116; -fx-min-height: 116; -fx-max-width: 116; -fx-max-height: 116;
+    -fx-border-image-source: url("assets/v4/tile-selected.png"); -fx-border-image-slice: 28 fill; -fx-border-image-width: 12;
+}
+.details-ueberschrift { -fx-font-size: 18px; -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: white; -fx-padding: 6 0 0 0; }
+.chip-wert-gross { -fx-font-size: 14px; -fx-text-fill: #eceef5; -fx-graphic-text-gap: 8; }
+.button.galerie-knopf { -fx-border-image-source: null; -fx-padding: 0; -fx-background-color: transparent; }
+.button.galerie-knopf:hover { -fx-border-image-source: null; -fx-opacity: 0.85; }
+.button.galerie-knopf:focus-visible { -fx-border-image-source: null; -fx-border-color: -bs-focus; -fx-border-width: 2; }
+
+/* ------------------------------------------------------------------ Kompaktmodus (Fenster < 1500 px, z. B. 1080p bei 150 %) */
+.kompakt .toggle-button.nav-eintrag { -fx-font-size: 16px; -fx-min-height: 46; }
+.kompakt .toggle-button.nav-eintrag .label { -fx-font-size: 16px; }
+.kompakt .toggle-button.reiter, .kompakt .toggle-button.reiter-klein { -fx-font-size: 14px; -fx-padding: 0 6; -fx-graphic-text-gap: 7; -fx-min-height: 38; }
+.kompakt .kachel-label { -fx-font-size: 13px; }
+.kompakt .kachel-zahl { -fx-font-size: 21px; }
+.kompakt .kachel-titel { -fx-font-size: 18px; }
+.kompakt .kachel-unter { -fx-font-size: 14px; }
+.kompakt .pack-titel { -fx-font-size: 18px; }
+.kompakt .pack-unter, .kompakt .news-text { -fx-font-size: 13px; }
+.kompakt .news-titel { -fx-font-size: 16px; }
+.kompakt .panel-titel { -fx-font-size: 18px; }
+.kompakt .panel-unter { -fx-font-size: 13px; }
+.kompakt .hero-titel { -fx-font-size: 32px; }
+.kompakt .banner-text { -fx-font-size: 15px; }
+.kompakt .button { -fx-font-size: 14px; }
+.kompakt .button.primaer, .kompakt .button.spielen { -fx-font-size: 14px; -fx-padding: 0 8; }
+
+/* Microsoft-Anmeldung (Geraetecode) */
+.login-titel { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #f0edf5; -fx-graphic-text-gap: 10; }
+.login-code {
+    -fx-font-family: "Consolas", "Segoe UI Mono", monospace; -fx-font-size: 34px; -fx-font-weight: bold;
+    -fx-text-fill: #f6f2ff; -fx-padding: 6 18; -fx-background-color: #0b0c12; -fx-background-radius: 6;
+    -fx-border-color: #9369e5; -fx-border-radius: 6; -fx-border-width: 1.5;
+}
+.login-karte .hyperlink { -fx-text-fill: #bfa1ff; -fx-font-size: 14px; }
+
+/* ================================================================================================
+   Knoepfe und Reiter 0.14.1: als scharfe CSS-Flaechen statt gestreckter PNG-Rahmen
+   (die V4-Rahmen ergaben einen doppelten, unscharfen Rand). Transparenter 10-px-Rand haelt die
+   bisherigen Groessen und Abstaende exakt; Fokus/Hover ueber die aeussere Flaechenschicht.
+   ================================================================================================ */
+.button, .toggle-button.reiter, .toggle-button.reiter-klein, .toggle-button.login-reiter, .toggle-button.ansicht-knopf {
+    -fx-border-image-source: null; -fx-border-color: transparent; -fx-border-width: 10;
+}
+/* Neben-Knopf: dunkles Metall, feine helle Oberkante */
+.button {
+    -fx-background-color: rgba(0,0,0,0.55), linear-gradient(to bottom, #6b6779 0%, #3a3846 55%, #2a2934 100%),
+                          linear-gradient(to bottom, #302f3c 0%, #23222d 55%, #1b1a23 100%);
+    -fx-background-insets: 0, 1, 2; -fx-background-radius: 7, 6, 5;
+    -fx-text-fill: #ecebf3;
+}
+.button:hover {
+    -fx-border-image-source: null;
+    -fx-background-color: rgba(0,0,0,0.55), linear-gradient(to bottom, #a487e6 0%, #5d4a8c 60%, #3b3352 100%),
+                          linear-gradient(to bottom, #393748 0%, #292835 55%, #201f2a 100%);
+}
+.button:pressed { -fx-border-image-source: null; -fx-translate-y: 1;
+    -fx-background-color: rgba(0,0,0,0.6), #4b4660, linear-gradient(to bottom, #1b1a23, #24232e); }
+.button:focus-visible { -fx-border-image-source: null;
+    -fx-background-color: #d8c2ff, linear-gradient(to bottom, #a487e6, #5d4a8c),
+                          linear-gradient(to bottom, #393748 0%, #292835 55%, #201f2a 100%); }
+.button:disabled { -fx-border-image-source: null; -fx-opacity: 0.45; }
+
+/* Hauptknopf (Spielen, Anmelden, ...): Violett mit Lichtkante, ohne zweiten Rahmen */
+.button.primaer, .button.spielen {
+    -fx-border-image-source: null;
+    -fx-background-color: #24113f, linear-gradient(to bottom, #e3ccff 0%, #a678f5 40%, #6b37cf 100%),
+                          linear-gradient(to bottom, #a170f7 0%, #8650ec 48%, #6d36d6 52%, #5c2bbf 100%);
+    -fx-background-insets: 0, 1, 2; -fx-background-radius: 7, 6, 5;
+    -fx-effect: dropshadow(gaussian, rgba(140,80,240,0.45), 12, 0.1, 0, 2);
+    -fx-text-fill: white;
+}
+.button.primaer:hover, .button.spielen:hover {
+    -fx-border-image-source: null;
+    -fx-background-color: #2b1449, linear-gradient(to bottom, #f0e2ff 0%, #b88cff 40%, #7a44df 100%),
+                          linear-gradient(to bottom, #b183ff 0%, #9462f4 48%, #7b43e2 52%, #6833cc 100%);
+    -fx-effect: dropshadow(gaussian, rgba(160,100,255,0.7), 16, 0.18, 0, 2);
+}
+.button.primaer:pressed, .button.spielen:pressed {
+    -fx-border-image-source: null; -fx-translate-y: 1; -fx-effect: dropshadow(gaussian, rgba(140,80,240,0.35), 6, 0.1, 0, 1);
+    -fx-background-color: #1c0d33, #7a4bd6, linear-gradient(to bottom, #5c2bbf 0%, #6d36d6 100%);
+}
+.button.primaer:focus-visible, .button.spielen:focus-visible {
+    -fx-border-image-source: null;
+    -fx-background-color: #f1e6ff, linear-gradient(to bottom, #e3ccff 0%, #a678f5 40%, #6b37cf 100%),
+                          linear-gradient(to bottom, #a170f7 0%, #8650ec 48%, #6d36d6 52%, #5c2bbf 100%);
+}
+.button.primaer:disabled, .button.spielen:disabled { -fx-border-image-source: null; -fx-opacity: 0.5; -fx-effect: null; }
+
+/* Gefahr (Entfernen, Beenden) */
+.button.gefahr, .button.gefahr:hover, .button.gefahr:pressed, .button.gefahr:focus-visible, .button.gefahr:disabled { -fx-border-image-source: null; }
+.button.gefahr {
+    -fx-background-color: #2a0b12, linear-gradient(to bottom, #ffb3bd 0%, #d4566a 45%, #8f2236 100%),
+                          linear-gradient(to bottom, #c9445a 0%, #a8304a 50%, #8a2138 100%);
+}
+.button.gefahr:hover {
+    -fx-background-color: #2a0b12, linear-gradient(to bottom, #ffc8cf 0%, #e46a7e 45%, #a12a40 100%),
+                          linear-gradient(to bottom, #d9566b 0%, #b83a53 50%, #982841 100%);
+}
+.button.gefahr:pressed { -fx-translate-y: 1; -fx-background-color: #200810, #a8304a, #8a2138; }
+.button.gefahr:focus-visible { -fx-background-color: #ffd9de, linear-gradient(to bottom, #ffb3bd, #8f2236), linear-gradient(to bottom, #c9445a, #8a2138); }
+
+/* Ohne Flaeche bleiben: Kopf-, Fenster-, Link- und Punkt-Knoepfe */
+.button.kopf-knopf, .button.fenster-knopf, .button.link-knopf, .button.stern-knopf, .button.galerie-knopf { -fx-border-width: 0; -fx-background-color: transparent; -fx-background-insets: 0; }
+.button.kopf-knopf:hover, .button.kopf-knopf:focus-visible { -fx-background-color: rgba(255,255,255,0.07); }
+.button.fenster-knopf:hover { -fx-background-color: rgba(255,255,255,0.08); }
+.button.fenster-knopf.schliessen:hover { -fx-background-color: #b3304a; }
+.button.link-knopf:hover, .button.link-knopf:pressed, .button.link-knopf:focus-visible, .button.galerie-knopf:hover, .button.galerie-knopf:pressed, .button.galerie-knopf:focus-visible { -fx-background-color: transparent; -fx-translate-y: 0; }
+.button.fuss-link { -fx-border-width: 1; -fx-background-insets: 0; -fx-background-color: rgba(20,22,30,0.9); -fx-background-radius: 6; }
+.button.fuss-link:hover, .button.fuss-link:focus-visible { -fx-background-color: rgba(40,36,58,0.95); }
+.button.stern-knopf:hover { -fx-background-color: rgba(10,10,16,0.7); }
+.button.punkt, .button.punkt-aktiv { -fx-border-width: 0; -fx-background-insets: 0; }
+.button.punkt { -fx-background-color: rgba(255,255,255,0.35); }
+.button.punkt-aktiv { -fx-background-color: white; }
+.button.punkt:hover { -fx-background-color: rgba(255,255,255,0.7); }
+
+/* Reiter: ruhig, nur der gewaehlte leuchtet violett */
+.toggle-button.reiter, .toggle-button.reiter-klein, .toggle-button.login-reiter {
+    -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 6;
+}
+.toggle-button.ansicht-knopf {
+    -fx-background-color: rgba(0,0,0,0.55), linear-gradient(to bottom, #6b6779 0%, #3a3846 55%, #2a2934 100%),
+                          linear-gradient(to bottom, #302f3c 0%, #23222d 55%, #1b1a23 100%);
+    -fx-background-insets: 0, 1, 2; -fx-background-radius: 7, 6, 5;
+}
+.toggle-button.reiter:hover, .toggle-button.reiter-klein:hover, .toggle-button.login-reiter:hover,
+.toggle-button.reiter:focus-visible, .toggle-button.reiter-klein:focus-visible, .toggle-button.login-reiter:focus-visible {
+    -fx-border-image-source: null; -fx-background-color: rgba(255,255,255,0.07);
+}
+.toggle-button.reiter:selected, .toggle-button.reiter-klein:selected, .toggle-button.login-reiter:selected, .toggle-button.ansicht-knopf:selected {
+    -fx-border-image-source: null;
+    -fx-background-color: #24113f, linear-gradient(to bottom, #d6bbff 0%, #9466ec 45%, #5c2fb8 100%),
+                          linear-gradient(to bottom, #8a58ea 0%, #6c3bd3 50%, #5527b3 100%);
+    -fx-background-insets: 0, 1, 2; -fx-background-radius: 7, 6, 5;
+}
+
+/* ------------------------------------------------------------------ Server-Kachel (0.15.0) */
+.button.kachel-knopf {
+    -fx-font-size: 13px;
+    -fx-padding: 0 14 0 12;
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-border-width: 0;
+}
+.status-punkt { -fx-background-radius: 5; }
+
+/* ------------------------------------------------------------------ Screenshot-Galerie (0.15.0) */
+.galerie-kachel {
+    -fx-padding: 8;
+    -fx-background-color: rgba(255,255,255,0.03);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255,255,255,0.07);
+    -fx-border-radius: 10;
+}
+.galerie-kachel:hover, .galerie-kachel:focused {
+    -fx-background-color: rgba(150,90,255,0.14);
+    -fx-border-color: rgba(170,120,255,0.55);
+}
+.galerie-bild {
+    -fx-background-color: #0c0b12;
+    -fx-background-radius: 6;
+}
+.galerie-gross {
+    -fx-background-color: rgba(6,5,10,0.92);
+}
+.galerie-leiste {
+    -fx-padding: 10 14;
+    -fx-background-color: rgba(24,22,34,0.95);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255,255,255,0.08);
+    -fx-border-radius: 10;
+}
+
+/* ------------------------------------------------------------------ Changelog-Fenster (0.15.1) */
+.changelog-bereich {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b892ff;
+}
+.changelog-titel {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f4f5fa;
+}
+.changelog-ueberschrift {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d9c8ff;
+}
+.changelog-punkt {
+    -fx-text-fill: #a070ff;
+    -fx-font-weight: bold;
+}
+.changelog-eintrag {
+    -fx-padding: 0 0 18 0;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.08) transparent;
+}
+.changelog-text { -fx-font-size: 15px; -fx-fill: #d6d9e3; }
+.changelog-fett { -fx-font-size: 15px; -fx-fill: #ffffff; -fx-font-weight: bold; }

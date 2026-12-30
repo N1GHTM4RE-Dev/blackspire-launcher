@@ -1,0 +1,16 @@
+/* Scoped JavaFX 21 controls; load after existing CSS. */
+.bs-shell {-fx-background-color:#101117;-fx-font-family:"Segoe UI";}
+.bs-panel {-fx-padding:18;-fx-background-color:linear-gradient(to bottom right,#34343e,#14151d 48%,#101117);-fx-background-radius:7;-fx-border-radius:7;-fx-border-color:#77717f #393541 #393541 #77717f;-fx-effect:dropshadow(gaussian,#00000088,12,0.12,0,4);}
+.bs-heading {-fx-font-size:20px;-fx-font-weight:bold;-fx-text-fill:#f0edf5;}
+.bs-primary,.bs-secondary {-fx-padding:10 20;-fx-font-weight:bold;-fx-text-fill:#f6f2ff;-fx-background-radius:5;-fx-border-radius:5;-fx-border-width:1;}
+.bs-primary {-fx-background-color:linear-gradient(to bottom,#9864d4,#54258c 48%,#30174f);-fx-border-color:#d1a5ff #8751b8 #442761 #8751b8;}
+.bs-secondary {-fx-background-color:linear-gradient(to bottom,#484954,#23242d 50%,#171820);-fx-border-color:#888593 #55515e #33313a #55515e;}
+.bs-primary:hover,.bs-secondary:hover {-fx-effect:dropshadow(gaussian,#a56af0aa,12,0.2,0,0);}
+.bs-primary:pressed,.bs-secondary:pressed {-fx-translate-y:1;-fx-effect:null;}
+.bs-primary:focused,.bs-secondary:focused {-fx-border-color:#e4caff;-fx-border-width:2;}
+.bs-primary:disabled,.bs-secondary:disabled {-fx-opacity:0.45;}
+.bs-progress .track {-fx-background-color:#0b0c12;-fx-border-color:#55505e;-fx-background-radius:4;-fx-border-radius:4;}
+.bs-progress .bar {-fx-background-color:linear-gradient(to right,#6231a3,#c49aff);-fx-background-insets:2;-fx-background-radius:3;}
+.bs-scroll,.bs-scroll > .viewport {-fx-background-color:transparent;}
+.bs-status {-fx-padding:4 9;-fx-background-color:#242630;-fx-background-radius:4;-fx-text-fill:#d3d0db;}
+.bs-ok {-fx-text-fill:#8fe0b0;}.bs-warning {-fx-text-fill:#f2c77c;}.bs-error {-fx-text-fill:#ff9b9b;}

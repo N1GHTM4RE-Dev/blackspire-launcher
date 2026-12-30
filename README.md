@@ -1,4 +1,4 @@
-# Blackspire Launcher – Downloads
+# Blackspire Launcher
 
 **English summary below.**
 
@@ -22,7 +22,7 @@ Ein **Microsoft-Konto, das Minecraft: Java Edition besitzt**. Ohne Anmeldung und
 5. Erst dann sind die Spielen-Knöpfe aktiv. Name, UUID und Token kommen aus dem offiziellen Profil.
 
 ## Datenschutz
-- **Gespeichert** (nur bei „Angemeldet bleiben“): das Microsoft-Refresh-Token, verschlüsselt mit Windows DPAPI für dein Windows-Benutzerkonto (`%USERPROFILE%\.blackspire-launcher\konto.dat`). Kein Passwort, keine E-Mail-Adresse.
+- **Gespeichert** (nur bei „Angemeldet bleiben“): das Microsoft-Refresh-Token, verschlüsselt mit Windows DPAPI für dein Windows-Benutzerkonto (`%APPDATA%\.blackspire-launcher\konto.dat`). Kein Passwort, keine E-Mail-Adresse.
 - Das Minecraft-Token liegt nur im Arbeitsspeicher. Tokens werden **nie** ins Protokoll geschrieben.
 - **Abmelden** löscht die gespeicherte Anmeldung. Den Zugriff kannst du jederzeit unter [account.live.com/consent/Manage](https://account.live.com/consent/Manage) widerrufen.
 - Keine Weitergabe an Blackspire-Server oder Dritte.
@@ -31,15 +31,19 @@ Ein **Microsoft-Konto, das Minecraft: Java Edition besitzt**. Ohne Anmeldung und
 - Keine Offline-/Fantasienamen-Profile, kein authlib-injector, keine alternativen Anmeldedienste, keine fremden App-IDs.
 - Keine Umhänge (Capes) von Drittanbietern, kein Verkauf oder Verleih von Capes. Angezeigt wird höchstens, was zum eigenen offiziellen Profil gehört.
 - Keine Cheats, keine Funktionen gegen Server-Regeln.
-- Minecraft-Dateien werden nicht verteilt: Spiel, Bibliotheken und Assets lädt der Launcher direkt von Mojangs Servern. Forge/NeoForge/Fabric kommen von deren offiziellen Quellen, Mods und Modpacks von Modrinth.
+- Updates laufen offen: Der Launcher fragt vorher, prüft die Datei (SHA-256) und startet den Windows Installer mit sichtbarem Fortschritt. Keine versteckten Skripte.
+- Der Launcher selbst enthält keine Minecraft-Dateien: Spiel, Bibliotheken und Assets lädt der Launcher direkt von Mojangs Servern. Forge/NeoForge/Fabric kommen von deren offiziellen Quellen, Mods und Modpacks von Modrinth.
 
 ## Was hier liegt
+- `quelltext/` – der vollständige Quelltext des Launchers (Java 17, JavaFX). Bauen: `gradlew.bat fatJar`, Tests: `gradlew.bat test`. Anmeldung und Besitzprüfung stehen in `quelltext/src/main/java/blackspire/launcher/core/MicrosoftAuth.java`, die Startsperre in `Konto.java` und `LaunchService.java`.
 - `pakete.json` – die Paketliste, die der Launcher beim Start liest.
 - Releases `pakete-…` – die Blackspire-Mods eines Paket-Stands.
 - Releases `launcher-…` – die Setup-Datei des Launchers.
 
 ## Kontakt
-Fragen und Fehler bitte als [Issue in diesem Repository](https://github.com/N1GHTM4RE-Dev/blackspire-launcher/issues).
+- Website: [blackspire-studios.de](https://blackspire-studios.de)
+- E-Mail und Anschrift: [Impressum](https://blackspire-studios.de/impressum/) · [Datenschutz](https://blackspire-studios.de/datenschutz/)
+- Fehler im Launcher: [Issue in diesem Repository](https://github.com/N1GHTM4RE-Dev/blackspire-launcher/issues)
 
 ---
 
@@ -55,11 +59,13 @@ Fragen und Fehler bitte als [Issue in diesem Repository](https://github.com/N1GH
 
 **Account data:** only the Microsoft refresh token is stored (opt-in "stay signed in"), encrypted with Windows DPAPI for the current Windows user. The Minecraft access token stays in memory. Tokens are never logged. Sign-out deletes the stored token.
 
-**Not included:** no authlib-injector or alternative auth services, no borrowed application IDs, no third-party or custom capes, no cape sales, no cheats. Game files are downloaded from Mojang's official servers; nothing from Minecraft is redistributed.
+**Not included:** no authlib-injector or alternative auth services, no borrowed application IDs, no third-party or custom capes, no cape sales, no cheats. Updates ask first, are verified (SHA-256) and run through the visible Windows Installer; no hidden scripts. Game files are downloaded from Mojang's official servers; the launcher itself contains no Minecraft game files.
 
-**Contact:** [GitHub issues](https://github.com/N1GHTM4RE-Dev/blackspire-launcher/issues).
+**Source code:** the complete launcher source is in [`quelltext/`](quelltext) (Java 17, JavaFX; build with `gradlew.bat fatJar`, test with `gradlew.bat test`). Sign-in and ownership check: `core/MicrosoftAuth.java`; launch gate: `core/Konto.java` and `core/LaunchService.java`.
+
+**Contact:** e-mail and postal address in the [legal notice](https://blackspire-studios.de/impressum/), website [blackspire-studios.de](https://blackspire-studios.de), bugs via [GitHub issues](https://github.com/N1GHTM4RE-Dev/blackspire-launcher/issues).
 
 ---
-Copyright © 2026 Blackspire Studios. Blackspire Arcane — All Rights Reserved.
+Copyright © 2026 Blackspire Studios. All Rights Reserved. The source code is published for review and transparency; see `quelltext/LIZENZ.md`.
 Unauthorized redistribution, modification, commercial exploitation, or reuse of protected source code and assets is prohibited without prior written permission. Third-party content remains subject to its respective licenses.
 Minecraft is a trademark of Mojang Synergies AB.
