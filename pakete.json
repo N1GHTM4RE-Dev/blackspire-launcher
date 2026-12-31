@@ -6,38 +6,46 @@
       "title": "Blackspire Arcane",
       "mc": "1.20.1",
       "forge": "47.4.28",
-      "version": "2026-12-18-2206",
+      "version": "2026-12-31-1316",
       "mods": [
         {
           "id": "blackspire-arcane",
           "name": "BlackSpire Arcane",
           "file": "BlackSpire-Arcane.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-18-2206/BlackSpire-Arcane.jar",
-          "sha1": "dd8d75e8f922344fcc867efed2df615dfaeff04c",
-          "size": 112036794
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-31-1316/BlackSpire-Arcane.jar",
+          "sha1": "f359fbfe4ecbba1ca1f6c4364b000e0a28d9e1df",
+          "size": 160360060
+        },
+        {
+          "id": "blackspire-npcs",
+          "name": "Blackspire NPCs",
+          "file": "BlackSpire-NPCs.jar",
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-31-1316/BlackSpire-NPCs.jar",
+          "sha1": "8e080cad07cfdd2b3de2bf4327bb22e18729eabe",
+          "size": 1056553
         },
         {
           "id": "blackspire-industrial",
           "name": "Blackspire Industrial Engineering",
           "file": "blackspire-industrial-0.11.1.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-18-2206/blackspire-industrial-0.11.1.jar",
-          "sha1": "47b4b7b84b069b13182bf3f115b2f47f5b79fb26",
-          "size": 773017
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-31-1316/blackspire-industrial-0.11.1.jar",
+          "sha1": "4dd30f55c001a23adfa0a730e651ef332072b7e9",
+          "size": 776456
         },
         {
           "id": "blackspire-addons",
           "name": "Blackspire Add-ons",
           "file": "Blackspire-Addons.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-18-2206/Blackspire-Addons.jar",
-          "sha1": "612078c0e9698478382fd14390976dd6729a444b",
-          "size": 2132862
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-31-1316/Blackspire-Addons.jar",
+          "sha1": "1fc6e5fc425408400968495f7ecda653f5af3410",
+          "size": 2129879
         },
         {
           "id": "blackspire-startfenster",
           "name": "Blackspire Startfenster",
           "file": "BlackSpire-Startfenster.jar",
-          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-18-2206/BlackSpire-Startfenster.jar",
-          "sha1": "2427e5b69c7aa73cf71e2367c0c94a55a0ded104",
+          "url": "https://github.com/N1GHTM4RE-Dev/blackspire-launcher/releases/download/pakete-2026-12-31-1316/BlackSpire-Startfenster.jar",
+          "sha1": "58bf89f58fc0f9880f0aa728a0510345bc602ddb",
           "size": 2687118
         },
         {
@@ -57,9 +65,9 @@
         {
           "id": "mezzconfig",
           "name": "MezzConfig",
-          "file": "mezz_config-1.20.1-forge-0.7.5.jar",
-          "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/dZht77ga/mezz_config-1.20.1-forge-0.7.5.jar",
-          "sha1": "6138cde023d781e9d5a3aab0bef32e0c83e0849e",
+          "file": "mezz_config-1.20.1-forge-0.7.6.jar",
+          "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/Jwr2EwNV/mezz_config-1.20.1-forge-0.7.6.jar",
+          "sha1": "e41e9c7399c6ea24e3766f7c9f33f6e0711e2783",
           "size": 386918,
           "optional": true,
           "hidden": true
